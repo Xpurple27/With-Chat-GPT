@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Asisten</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <img src="static/assistant_mood.svg" alt="Mood AI" class="mood" />
+    <div id="chat"></div>
+    <div class="input-row">
+      <input id="msg" type="text" placeholder="Ketik pesan..." />
+      <button onclick="sendMessage()">Kirim</button>
+    </div>
+  </div>
+  <script>
+    async function sendMessage() {
+      const msgEl = document.getElementById('msg');
+      const chatEl = document.getElementById('chat');
+      const text = msgEl.value.trim();
+      if (!text) return;
+      chatEl.innerHTML += `<div class="user">Anda: ${text}</div>`;
+      msgEl.value = '';
+      const res = await fetch('/api/assistant', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text })
+      });
+      const data = await res.json();
+      chatEl.innerHTML += `<div class="bot">Asisten: ${data.response}</div>`;
+    }
+  </script>
+</body>
+</html>
